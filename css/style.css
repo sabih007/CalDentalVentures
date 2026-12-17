@@ -157,6 +157,7 @@ p:last-child{ margin-bottom:0; }
 .link-arrow{
   display:inline-flex;
   align-items:center;
+  min-height:40px;
   gap:11px;
   font-family:var(--head);
   font-size:.875rem;
@@ -203,7 +204,7 @@ p:last-child{ margin-bottom:0; }
 }
 .site-header.is-solid{ height:76px; }
 
-.brand{ display:flex; align-items:center; gap:13px; flex:0 0 auto; }
+.brand{ display:flex; align-items:center; gap:13px; flex:0 0 auto; min-height:44px; }
 .brand__mark{ width:38px; height:38px; flex:0 0 auto; }
 .brand__text{ display:flex; flex-direction:column; line-height:1; }
 .brand__name{
@@ -425,12 +426,18 @@ p:last-child{ margin-bottom:0; }
 .slider__arrow svg{ width:20px; height:20px; }
 .slider__dots{ display:flex; align-items:center; gap:10px; }
 .slider__dot{
-  width:28px; height:2px; padding:0;
+  width:30px; height:44px; padding:0;
+  background:none; border:0; cursor:pointer;
+  display:grid; place-items:center;
+}
+/* the visible bar is 2px; the button around it stays thumb-sized */
+.slider__dot::before{
+  content:"";
+  display:block; width:28px; height:2px;
   background:rgba(255,255,255,.3);
-  border:0; cursor:pointer;
   transition:background .25s var(--ease);
 }
-.slider__dot[aria-current="true"]{ background:var(--accent); }
+.slider__dot[aria-current="true"]::before{ background:var(--accent); }
 
 /* page hero (inner pages) */
 .page-hero{
@@ -675,6 +682,7 @@ p:last-child{ margin-bottom:0; }
 /* filters */
 .filters{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:48px; }
 .filters button{
+  min-height:44px;
   font-family:var(--head);
   font-size:.75rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
   padding:12px 22px;
@@ -794,6 +802,7 @@ p:last-child{ margin-bottom:0; }
   font-size:.875rem; font-weight:500; letter-spacing:2px; text-transform:uppercase;
   color:rgba(255,255,255,.78);
   overflow-wrap:anywhere;
+  display:inline-block; padding:12px 0;
 }
 .footer-nav a:hover{ color:var(--accent); }
 
@@ -822,11 +831,12 @@ p:last-child{ margin-bottom:0; }
   line-height:1.9;
   color:#8d99a5;
 }
-.site-footer__legal a{ color:#8d99a5; }
+.site-footer__legal a{ color:#8d99a5; display:inline-block; padding:7px 2px; }
 .site-footer__legal a:hover{ color:#fff; }
 .site-footer__legal .sep{ color:#49535e; padding:0 4px; }
 
 .site-footer__lp{
+  display:inline-flex; align-items:center; min-height:44px;
   font-family:var(--head);
   font-weight:700; letter-spacing:2px; text-transform:uppercase; font-size:.6875rem;
   color:#8d99a5;
