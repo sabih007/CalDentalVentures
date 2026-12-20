@@ -638,6 +638,30 @@ p:last-child{ margin-bottom:0; }
   font-size:.75rem; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted);
 }
 
+/* portfolio company logos */
+.logo-grid{
+  list-style:none; margin:50px 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px;
+}
+.logo-card{
+  border:1px solid var(--line);
+  display:flex; flex-direction:column;
+  transition:border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.logo-card:hover{ border-color:var(--accent); transform:translateY(-4px); box-shadow:0 18px 44px -24px rgba(0,0,0,.42); }
+.logo-card__media{
+  aspect-ratio:1/1; background:#000; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; padding:14px;
+}
+.logo-card__media img{ width:100%; height:100%; object-fit:contain; }
+.logo-card__name{
+  padding:16px 12px; text-align:center;
+  font-family:var(--head); font-size:.75rem; font-weight:600; letter-spacing:1.6px; text-transform:uppercase;
+  color:var(--ink);
+}
+@media (max-width:1024px){ .logo-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:600px){ .logo-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } }
+
 /* news list */
 .news-item{
   display:grid;
