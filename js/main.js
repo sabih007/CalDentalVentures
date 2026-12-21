@@ -3,6 +3,19 @@
 (function () {
   'use strict';
 
+  /* ---- Local preview (file://) ----------------------------------------
+     The site uses clean URLs (href="about") that the web server maps to
+     about.html via .htaccess. Opened straight from disk there is no server,
+     so point the links at the .html files instead. No effect when hosted. */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (href === './' || href === '/') { a.setAttribute('href', 'index.html'); return; }
+      var m = href.match(/^([a-z0-9-]+)(#.*)?$/i);
+      if (m) a.setAttribute('href', m[1] + '.html' + (m[2] || ''));
+    });
+  }
+
   /* ---- Mobile nav ------------------------------------------------------ */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('primary-nav');
