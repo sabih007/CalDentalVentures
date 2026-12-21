@@ -302,7 +302,14 @@ p:last-child{ margin-bottom:0; }
   display:flex; align-items:center;
   padding:72px 0 48px;
 }
-.hero__body h1{ max-width:16ch; margin:0; }
+.hero__body h1{ max-width:20ch; margin:0; }
+.hero__body .slide__logo{ margin-bottom:28px; }
+.hero__text{
+  max-width:620px;
+  margin:28px 0 0;
+  font-size:1.0625rem; line-height:1.7;
+  color:rgba(255,255,255,.82);
+}
 
 /* Latest-news row inside the hero. Hidden on phones, as on the reference. */
 .hero__posts{
@@ -580,6 +587,7 @@ p:last-child{ margin-bottom:0; }
 
 /* team */
 .team-card{ text-align:left; }
+.team-heading{ margin:0 0 48px; }
 .team-card__photo{
   position:relative;
   aspect-ratio:4/5;

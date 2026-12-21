@@ -12,10 +12,14 @@
   RewriteCond %{HTTP_HOST} ^www\.caldentalventures\.com$ [NC]
   RewriteRule ^ https://caldentalventures.com%{REQUEST_URI} [L,R=301]
 
+  # Drop trailing slash (/about/ -> /about) so relative asset paths resolve
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
+
   # Clean URLs: /about -> /about.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}\.html -f
-  RewriteRule ^(.+?)/?$ $1.html [L]
+  RewriteRule ^(.+)$ $1.html [L]
 
   # Strip .html from requests so only one URL is canonical
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
