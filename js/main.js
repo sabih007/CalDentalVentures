@@ -147,26 +147,6 @@
     sync();
   });
 
-  /* ---- Portfolio filters ------------------------------------------------ */
-  var filterBar = document.querySelector('[data-filters]');
-  if (filterBar) {
-    var items = document.querySelectorAll('[data-category]');
-    filterBar.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-filter]');
-      if (!btn) return;
-
-      filterBar.querySelectorAll('button[data-filter]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-
-      var want = btn.getAttribute('data-filter');
-      items.forEach(function (item) {
-        var match = want === 'all' || item.getAttribute('data-category') === want;
-        item.classList.toggle('is-hidden', !match);
-      });
-    });
-  }
-
   /* ---- Contact form ----------------------------------------------------- */
   /* Front-end validation only. Wire `action` to your mail handler
      (Formspree, Netlify Forms, or a PHP script) - see README.md. */
